@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bass Basics — for Ellie</title>
+<meta name="description" content="A friendly starting point for learning the bass: tabs, strings, fretboard notes, finger numbers, a metronome and chromatic exercises.">
+<meta name="theme-color" content="#0c0d10">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎸</text></svg>">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Happy anniversary, Ellie</p>
+    <h1>Bass <span class="accent">Basics</span></h1>
+    <p class="lede">
+      Everything you need for your first weeks with the bass — how to read a tab, where the notes
+      live, which finger goes where, a metronome to keep you honest, and exercises to build real
+      strength in both hands.
+    </p>
+    <p class="sig">Take it slow. Slow and clean beats fast and messy, every single time.</p>
+  </div>
+</header>
+
+<div class="mini" id="mini" aria-hidden="true">
+  <div class="mini-inner">
+    <button class="mini-play" id="miniPlay" aria-label="Stop metronome"><span class="ico-stop"></span></button>
+    <div class="mini-bpm">
+      <button class="mini-step" id="miniDown" aria-label="Decrease tempo">−</button>
+      <button class="mini-readout" id="miniJump" title="Jump to the metronome">
+        <span id="miniValue">80</span><small>BPM</small>
+      </button>
+      <button class="mini-step" id="miniUp" aria-label="Increase tempo">+</button>
+    </div>
+    <div class="mini-beats" id="miniBeats"></div>
+  </div>
+</div>
+
+<nav class="nav" id="nav">
+  <a href="#tabs">Reading tabs</a>
+  <a href="#strings">Strings</a>
+  <a href="#fretboard">Fretboard</a>
+  <a href="#fingers">Fingers</a>
+  <a href="#metronome">Metronome</a>
+  <a href="#exercises">Exercises</a>
+</nav>
+
+<main>
+
+<!-- ─────────────────────────── READING TABS ─────────────────────────── -->
+<section id="tabs">
+  <h2><span class="num">01</span> How to read a tab</h2>
+  <p class="intro">
+    Tablature (“tab”) is a map of your fretboard. Four lines, one per string. Numbers tell you
+    which fret to press. That's the whole idea.
+  </p>
+
+  <div class="card">
+    <div class="tab-annotated">
+<pre class="tab">G|--------------------|
+D|--------------------|
+A|-----3-----5--------|
+E|--1--------------3--|</pre>
+    </div>
+
+    <ul class="legend">
+      <li><b>The four lines are your strings.</b> The <em>top</em> line is the thinnest string (G) and
+        the <em>bottom</em> line is the thickest (E). It looks upside down at first — that's because
+        it's drawn as if the bass is lying flat in front of you, facing up.</li>
+      <li><b>Numbers = frets.</b> <code>3</code> means press the 3rd fret on that string.
+        <code>0</code> means play the string open, no fingers at all.</li>
+      <li><b>Dashes = time passing.</b> Read left to right, like a sentence. Numbers stacked in the
+        same column are played together; spread apart, one after another.</li>
+      <li><b>The <code>|</code> bars</b> split the music into measures (usually 4 beats each).</li>
+    </ul>
+
+    <p class="callout">
+      The tab above says: 1st fret on E, then 3rd fret on A, then 5th fret on A, then 3rd fret on E.
+      One note at a time. Say it out loud as you play it — it locks in fast.
+    </p>
+  </div>
+
+  <h3>Symbols you'll bump into</h3>
+  <div class="symbol-grid" id="symbolGrid"></div>
+</section>
+
+<!-- ─────────────────────────── STRINGS ─────────────────────────── -->
+<section id="strings">
+  <h2><span class="num">02</span> The strings and their notes</h2>
+  <p class="intro">
+    A standard 4-string bass is tuned <b>E&nbsp;A&nbsp;D&nbsp;G</b>, thickest to thinnest. Click any
+    string to hear it.
+  </p>
+
+  <div class="card">
+    <div class="string-list" id="stringList"></div>
+    <p class="callout">
+      Memory hook: <b>E</b>ddie <b>A</b>te <b>D</b>ynamite — <b>G</b>ood <b>B</b>ye Eddie.
+      (Same as the bottom four strings of a guitar, one octave lower.)
+    </p>
+  </div>
+</section>
+
+<!-- ─────────────────────────── FRETBOARD ─────────────────────────── -->
+<section id="fretboard">
+  <h2><span class="num">03</span> Every note on the neck</h2>
+  <p class="intro">
+    Each fret raises the pitch by one semitone. Click a note to hear it. After the 12th fret the
+    whole pattern repeats an octave higher — so this map is really the <em>entire</em> bass.
+  </p>
+
+  <div class="card">
+    <div class="controls">
+      <label class="switch">
+        <input type="checkbox" id="naturalsOnly">
+        <span>Show natural notes only</span>
+      </label>
+      <label class="switch">
+        <input type="checkbox" id="useFlats">
+        <span>Use flats (A♭) instead of sharps (G♯)</span>
+      </label>
+      <button class="ghost" id="clearHl">Clear highlights</button>
+    </div>
+
+    <div class="fretboard-scroll">
+      <div class="fretboard" id="fretboardEl"></div>
+    </div>
+
+    <ul class="legend tight">
+      <li>The dots between frets 3, 5, 7, 9 and 12 are <b>position markers</b> — your eyes' landmarks.
+        Fret 12 has a double marker: that's the octave.</li>
+      <li><b>Same note, two places.</b> 5th fret of E = open A. 5th fret of A = open D. 5th fret of D
+        = open G. That's how you tune the bass to itself.</li>
+      <li>Click notes to light them up — try lighting every <b>C</b> and see the shape it makes.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ─────────────────────────── FINGERS ─────────────────────────── -->
+<section id="fingers">
+  <h2><span class="num">04</span> Finger numbers</h2>
+  <p class="intro">
+    Every exercise below tells you <em>which</em> finger to use. These are the names.
+  </p>
+
+  <div class="card two-col">
+    <div>
+      <h3>Left hand — fretting</h3>
+      <div class="hand" id="handEl"></div>
+      <p class="note">Thumb has no number. It sits flat behind the neck, roughly behind your
+        2nd finger — it's a support, never a clamp.</p>
+    </div>
+    <div>
+      <h3>One finger per fret</h3>
+      <p>The golden rule for beginners: in any four-fret span, each finger owns one fret and doesn't
+        wander.</p>
+      <div class="opf" id="opfEl"></div>
+      <ul class="legend tight">
+        <li>Press <b>just behind</b> the fret wire, not on top of it and not in the middle of the gap.
+          Less effort, cleaner note.</li>
+        <li>Keep fingers curled and hovering close to the strings. Flying pinkies cost you speed.</li>
+        <li>If your hand aches, stop. Build up in 10-minute sessions.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Right hand — plucking</h3>
+    <p>Classic fingerstyle uses two fingers, alternating strictly. They're named with the old
+      Spanish classical terms:</p>
+    <div class="pluck-row">
+      <div class="pluck"><span class="pluck-badge">i</span><b>Index</b><em>índice</em></div>
+      <div class="pluck"><span class="pluck-badge">m</span><b>Middle</b><em>medio</em></div>
+      <div class="pluck"><span class="pluck-badge">p</span><b>Thumb</b><em>pulgar</em> — usually parked
+        on a pickup or the E string as an anchor</div>
+    </div>
+    <p class="callout">
+      Alternate <b>i&nbsp;m&nbsp;i&nbsp;m</b> without exception, even when it feels awkward. Never
+      pluck two notes in a row with the same finger while you're learning — that habit is very hard
+      to unlearn later.
+    </p>
+  </div>
+</section>
+
+<!-- ─────────────────────────── METRONOME ─────────────────────────── -->
+<section id="metronome">
+  <h2><span class="num">05</span> Metronome</h2>
+  <p class="intro">
+    The bass is the timekeeper of the band. This is the most important tool on this page.
+  </p>
+
+  <div class="card metronome">
+    <div class="bpm-display">
+      <button class="bpm-step" id="bpmDown" aria-label="Decrease tempo">−</button>
+      <div class="bpm-main">
+        <span class="bpm-value" id="bpmValue">80</span>
+        <span class="bpm-label">BPM</span>
+        <span class="bpm-tempo-name" id="tempoName">Andante</span>
+      </div>
+      <button class="bpm-step" id="bpmUp" aria-label="Increase tempo">+</button>
+    </div>
+
+    <input type="range" id="bpmSlider" min="40" max="240" value="80" aria-label="Tempo in beats per minute">
+
+    <div class="beats" id="beatsEl"></div>
+
+    <div class="metro-controls">
+      <button class="primary" id="playBtn">Start</button>
+      <button class="tap" id="tapBtn">Tap tempo<small id="tapHint">tap 4 times</small></button>
+    </div>
+
+    <div class="metro-settings">
+      <div class="seg" role="group" aria-label="Beats per measure">
+        <span class="seg-label">Beats per measure</span>
+        <div class="seg-buttons" id="meterEl"></div>
+      </div>
+      <div class="seg" role="group" aria-label="Subdivision">
+        <span class="seg-label">Subdivision</span>
+        <div class="seg-buttons" id="subdivEl"></div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="accentToggle" checked>
+        <span>Accent the first beat</span>
+      </label>
+      <label class="switch vol">
+        <span>Volume</span>
+        <input type="range" id="volSlider" min="0" max="100" value="70" aria-label="Volume">
+      </label>
+    </div>
+
+    <p class="note kbd-hint">
+      Shortcuts: <kbd>Space</kbd> start / stop · <kbd>T</kbd> tap tempo · <kbd>↑</kbd><kbd>↓</kbd> nudge BPM
+    </p>
+  </div>
+</section>
+
+<!-- ─────────────────────────── EXERCISES ─────────────────────────── -->
+<section id="exercises">
+  <h2><span class="num">06</span> Chromatic exercises</h2>
+  <p class="intro">
+    “Chromatic” just means moving one fret at a time. These aren't songs — they're the push-ups that
+    make songs possible. Both hands get trained at once: the left builds independence and stretch,
+    the right builds an even, steady pluck.
+  </p>
+
+  <div class="practice-plan card">
+    <h3>How to practise these</h3>
+    <ol class="steps">
+      <li>Set the metronome <b>slow</b> — 50–60 BPM to start. One note per click.</li>
+      <li>Play the exercise through twice with zero mistakes and no buzzing.</li>
+      <li>Only then raise the tempo by <b>5 BPM</b>. If it breaks, drop back 10 and rebuild.</li>
+      <li>Keep the alternating <b>i m i m</b> going the entire time.</li>
+      <li>10 focused minutes a day beats an hour once a week. Really.</li>
+    </ol>
+  </div>
+
+  <div id="exerciseList"></div>
+</section>
+
+</main>
+
+<footer>
+  <p>Made with love for <b>Ellie</b> — happy anniversary. 🎸</p>
+  <p class="small">Now go make the floor rumble.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
